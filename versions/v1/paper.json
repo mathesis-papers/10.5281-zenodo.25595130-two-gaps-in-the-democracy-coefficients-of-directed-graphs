@@ -1,0 +1,70 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 287182,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "82a522a40acb68478f4760d94f497fdfcf2ce902997956f515d71a81e548fa02",
+      "sha256": "82a522a40acb68478f4760d94f497fdfcf2ce902997956f515d71a81e548fa02"
+    },
+    "source": {
+      "bytes": 4402,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "339f0045aa26f7fa3854ed78ef6e663ef2d8b90842e344eada1ad86358084121",
+      "sha256": "339f0045aa26f7fa3854ed78ef6e663ef2d8b90842e344eada1ad86358084121"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "How small can a positive democracy coefficient be in an unweighted simple directed graph with m arcs? We prove that each of the forward and backward coefficients is either zero, exactly 2/m, or at least 3/m. This settles the interval assertion of Moutsinas, Shuaib, Guo and Jarvis. The key step is to show that a least-squares residual of total mass below three has every coordinate at most one. Orthogonality then forces each positive coordinate to equal one.",
+    "authors": [
+      {
+        "affiliation": "National University of Singapore and Chrono AI, Singapore",
+        "name": "Wenlin Zhang",
+        "orcid": "0009-0005-2414-7968"
+      },
+      {
+        "affiliation": "Independent research institute within Chrono AI, Singapore",
+        "name": "The Omega Institute"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "85696543c1c2e2d53cd2ee8a94bcf463bf1d8e25",
+      "url": "https://github.com/lean4human/L4H-20261208-202852-924F-MoutsinasConjectureB3DemocracyCoefficientExcludedIntervals/blob/85696543c1c2e2d53cd2ee8a94bcf463bf1d8e25/lean/proofs/proposition/Solution.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 287182,
+      "sha256": "82a522a40acb68478f4760d94f497fdfcf2ce902997956f515d71a81e548fa02",
+      "url": "/api/v1/collected-papers/lean4human-aa7bf66194ffa72cba13ac371f0314dcdba82141afad2f8825f9980d9292a77f/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T05:36:00.907757687Z",
+    "record": "lean4human-aa7bf66194ffa72cba13ac371f0314dcdba82141afad2f8825f9980d9292a77f",
+    "repository_name": "10.5281-zenodo.25595130-two-gaps-in-the-democracy-coefficients-of-directed-graphs",
+    "source": {
+      "bytes": 4402,
+      "sha256": "339f0045aa26f7fa3854ed78ef6e663ef2d8b90842e344eada1ad86358084121",
+      "url": "/api/v1/collected-papers/lean4human-aa7bf66194ffa72cba13ac371f0314dcdba82141afad2f8825f9980d9292a77f/files/source?version=1"
+    },
+    "title": "Two gaps in the democracy coefficients of directed graphs",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T05:36:00.907757687Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "lean4human-aa7bf66194ffa72cba13ac371f0314dcdba82141afad2f8825f9980d9292a77f"
+  }
+}

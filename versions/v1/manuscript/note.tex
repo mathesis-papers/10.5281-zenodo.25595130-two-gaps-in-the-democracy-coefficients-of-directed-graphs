@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\hypersetup{pdftitle={Two gaps in the democracy coefficients of directed graphs},pdfauthor={Wenlin Zhang, The Omega Institute},pdfsubject={Graph theory, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Two gaps in the democracy coefficients of directed graphs}
+\author{Wenlin Zhang\enspace\href{https://orcid.org/0009-0005-2414-7968}{\small ORCID}\\[-1pt]
+  \small National University of Singapore and Chrono AI, Singapore\\[5pt]
+  The Omega Institute\thanks{The Omega Institute is an independent research institute within Chrono AI.}}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How small can a positive democracy coefficient be in an unweighted simple directed
+graph with \(m\) arcs? We prove that each of the forward and backward
+coefficients is either zero, exactly \(2/m\), or at least \(3/m\). This
+settles the interval assertion of Moutsinas, Shuaib, Guo and Jarvis.
+The key step is to show that a least-squares residual of total mass below
+three has every coordinate at most one. Orthogonality then forces each
+positive coordinate to equal one.
+\end{abstract}
+
+\section{The two gaps}
+
+Let \(G\) be a finite directed graph with \(m>0\) arcs, no loops and at most
+one arc for each ordered pair of vertices. Opposite arcs are allowed, and
+\(G\) may be disconnected. Write \(A_{ij}=1\) for an arc \(i\to j\) and
+\(A_{ij}=0\) otherwise. Put
+\[
+ d_j=\sum_i A_{ij},\qquad L=\operatorname{diag}(d)-A,\qquad M=L^{\mathsf T}.
+\]
+Following \cite[Definitions 3.1 and 3.2]{preprint}, take the forward level
+vector \(g\) to be the minimum-norm minimizer of \(\|Mx-d\|_2\). The
+forward democracy coefficient measures how far the mean rise along an arc
+falls short of one. Reversing all arcs gives the backward coefficient.
+Thus
+\[
+ \eta_f(G)=1-\frac{1}{m}\sum_{i\to j}(g_j-g_i),
+ \qquad \eta_b(G)=\eta_f(G^{\mathsf T}).
+\]
+
+\begin{theorem}\label{thm:gap}
+For \(\eta=\eta_f(G)\) or \(\eta=\eta_b(G)\),
+\[
+              m\eta\in \{0,2\}\cup[3,\infty).
+\]
+In particular, neither coefficient belongs to \((0,2/m)\cup(2/m,3/m)\).
+\end{theorem}
+
+This proves the first sentence of Conjecture B.3 in
+\cite[p.~22]{preprint}, also stated as Conjecture 3.3 in the
+supplement to \cite{journal}. Its second sentence proposes a
+characterization of equality at \(2/m\) for \(m>3\). We discuss that
+separate assertion after the proof.
+
+\section{The residual}
+
+Set \(r=d-Mg\) and \(S=\sum_i r_i\). The following identities give the
+projection formula of \cite[Lemma B.10]{preprint} and the local information
+we will use. At each vertex,
+\begin{equation}\label{eq:res}
+ r_i=d_i(1-g_i)+\sum_{j\to i}g_j,
+ \qquad S=m-\sum_{j\to i}(g_i-g_j)=m\eta_f(G),
+\end{equation}
+where the sum in the formula for \(S\) runs over all arcs. In particular,
+\(d_i=0\) implies \(r_i=0\).
+
+For any vector \(v\), the quadratic \(\|r-tMv\|_2^2\) is minimized at
+\(t=0\), so its linear coefficient vanishes. Thus \(r\) is orthogonal to
+the range of \(M\), or equivalently \(Lr=0\). Since \(d-r=Mg\), we have
+\begin{align}
+ d_i r_i&=\sum_{i\to j} r_j \quad\text{for each }i, \label{eq:flow}\\
+ \sum_i u_i(d_i-r_i)&=0 \quad\text{for every }u\in\ker L.
+ \label{eq:orth}
+\end{align}
+Only least-squares optimality is needed for these identities.
+
+\begin{lemma}\label{lem:local}
+Every \(r_i\) is nonnegative and \((d_i+1)r_i\le S\).
+For each arc \(j\to i\) we have \(d_jr_j\ge r_i\).
+\end{lemma}
+\begin{proof}
+Take \(u_i=\min(r_i,0)\). Then \(d_i u_i\ge\sum_{i\to j}u_j\).
+Indeed, for \(r_i\le0\) this follows by decreasing the summands
+in \eqref{eq:flow}, and for \(r_i>0\) the left side is zero.
+Summing over \(i\) gives equality because each \(u_j\) on the right
+is counted \(d_j\) times. Thus equality holds at every vertex and
+\(u\in\ker L\). A negative \(r_i\) would give a strictly negative term
+in \eqref{eq:orth}, with all other terms nonpositive. Hence \(r\ge0\).
+
+The out-neighbours of \(i\) are distinct and exclude \(i\), so the sum
+in \eqref{eq:flow} is at most \(S-r_i\). For \(j\to i\), the corresponding
+sum at \(j\) includes \(r_i\).
+\end{proof}
+
+\section{When the total is below three}
+
+Suppose \(0<S<3\). Every positive \(r_i\) has \(d_i\ge1\) by
+\eqref{eq:res}. Lemma~\ref{lem:local} therefore gives
+\[
+ r_i<\tfrac32 \quad\text{for all }i,\qquad
+ r_i<1 \quad\text{if }d_i\ge2.
+\]
+We will rule out a coordinate above one by following incoming arcs and
+using \eqref{eq:orth} with \(u=r\).
+
+\begin{lemma}\label{lem:max}
+If \(0<S<3\), then \(r_i\le1\) at every vertex.
+\end{lemma}
+\begin{proof}
+Suppose \(x=r_i=\max_t r_t>1\). We first find a vertex \(b\) with
+\begin{equation}\label{eq:large}
+             d_b\ge2,\qquad d_b r_b\ge x.
+\end{equation}
+The vertex \(i\) has in-degree one. For its predecessor \(j\),
+Lemma~\ref{lem:local} gives \(d_jr_j\ge x\). If \(d_j\ge2\) take \(b=j\).
+Otherwise \(d_j=1\) and maximality gives \(r_j=x\). Follow the unique arc
+\(k\to j\). Again \(d_kr_k\ge x\), so either \(b=k\) works or \(d_k=1\)
+and \(r_k=x\). Three distinct such vertices would give \(S\ge3x>3\).
+The only possible repetition is \(k=i\). But then \(i\) and \(j\) are each
+other's sole predecessors. Equation~\eqref{eq:res} gives
+\(r_i+r_j=(1-g_i+g_j)+(1-g_j+g_i)=2\), contradicting \(2x>2\).
+This proves \eqref{eq:large}.
+
+Write \(y=r_b\), so \(0<y<1\). Put \(f_t=r_t(d_t-r_t)\).
+By \eqref{eq:orth}, \(\sum_t f_t=0\). A negative term occurs precisely
+when \(r_t>1\), in which case \(d_t=1\). Since \(S<3\), there are at most
+two such terms.
+
+\newpage
+If \(x\) is the only coordinate above one, the negative term has
+magnitude \(x(x-1)<x/2\). Yet
+\[
+ f_b=y(d_b-y)\ge y d_b/2\ge x/2
+\]
+because \(y<1\le d_b/2\). If a second coordinate \(z>1\) occurs, then
+\(z\le x\) and \(x+z+y\le S<3\). The two magnitudes sum to
+\[
+ x(x-1)+z(z-1)\le x(x+z-2)<x(1-y)
+ \le d_by(1-y)\le y(d_b-y)=f_b .
+\]
+The last inequality uses \((d_b-1)y^2\ge0\). In both cases the sum of
+the \(f_t\) is strictly positive, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+We have \(S=m\eta_f(G)\ge0\), so it remains to treat \(0<S<3\).
+By Lemma~\ref{lem:max}, each \(r_i(d_i-r_i)\) is nonnegative.
+Their sum is zero by \eqref{eq:orth}, hence each positive coordinate
+equals \(d_i\) and therefore equals one. Choose such a vertex \(i\).
+Its predecessor \(j\) is distinct and satisfies \(d_jr_j\ge r_i>0\).
+There are at least two positive coordinates and, since \(S<3\), exactly
+two. Thus \(S=2\). Reversal preserves all graph hypotheses and \(m\),
+so the forward result applied to \(G^{\mathsf T}\) gives the backward one.
+\end{proof}
+
+\paragraph{Endpoints and the equality question.}
+A single arc admits levels 0 and 1 with zero residual, hence \(S=0\). A directed cycle of
+length two or three has total rise zero by telescoping, giving \(S=2\)
+or \(3\), respectively. For the second sentence of B.3, loning
+\cite{counterexample} exhibited the disjoint union of a directed
+two-cycle and a path of two arcs. Levels 0, 1 and 2 fit both path arcs exactly,
+and least squares separates across components. Thus \(m=4\) and
+\(m\eta_f=2\) although the graph is disconnected.
+
+\paragraph{Formal verification and credits.}
+The Lean~4 \href{https://github.com/lean4human/L4H-20261208-202852-924F-MoutsinasConjectureB3DemocracyCoefficientExcludedIntervals/blob/85696543c1c2e2d53cd2ee8a94bcf463bf1d8e25/lean/proofs/proposition/Solution.lean}{proof} checks both excluded intervals
+against the \href{https://github.com/lean4human/L4H-20261208-202852-924F-MoutsinasConjectureB3DemocracyCoefficientExcludedIntervals/blob/61beedcbb76ac15637b693e13d4c2a51029e5b87/lean/targets/proposition/Target.lean}{Lean4Human statement}. We thank the
+Lean4Human contributors who prepared and checked the formal statement.
+The submitting account \texttt{AlyciaBHZ} used Codex to develop the
+argument, formalize the proof and write this note.
+
+\begin{thebibliography}{9}
+\bibitem{preprint}
+G.~Moutsinas, C.~Shuaib, W.~Guo and S.~Jarvis,
+\emph{Graph Hierarchy: A novel approach to understanding hierarchical
+structures in complex networks}, \href{https://arxiv.org/pdf/1908.04358v4#page=22}{arXiv:1908.04358v4} (2020).
+
+\bibitem{journal}
+G.~Moutsinas, C.~Shuaib, W.~Guo and S.~Jarvis,
+\emph{Graph hierarchy: a novel framework to analyse hierarchical structures
+in complex networks}, Scientific Reports \textbf{11}, 13943 (2021).
+\href{https://doi.org/10.1038/s41598-021-93161-4}{doi:10.1038/s41598-021-93161-4}.
+
+\bibitem{counterexample}
+loning, \href{https://github.com/lean4human/L4H-20261208-202920-E8C7-MoutsinasConjectureB3ForwardDemocracyEquality/blob/16b933eb66eafd579a75cb0548b371fb7d4a0fb0/lean/proofs/proposition/Solution.lean}{Lean counterexample to the equality assertion
+in Conjecture B.3}, Lean4Human, 8 December 2026.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Wenlin Zhang and The Omega Institute.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons
+Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
