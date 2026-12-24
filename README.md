@@ -5,13 +5,15 @@
 How small can a positive democracy coefficient be in an unweighted simple directed graph with m arcs? We prove that each of the forward and backward coefficients is either zero, exactly 2/m, or at least 3/m. This settles the interval assertion of Moutsinas, Shuaib, Guo and Jarvis. The key step is to show that a least-squares residual of total mass below three has every coordinate at most one. Orthogonality then forces each positive coordinate to equal one.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25595131](https://doi.org/10.5281/zenodo.25595131)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25595130](https://doi.org/10.5281/zenodo.25595130)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [lean4human-aa7bf66194ffa72cba13ac371f0314dcdba82141afad2f8825f9980d9292a77f](https://mathesis-omega-research.apps.chrono-ai.fun/papers/lean4human-aa7bf66194ffa72cba13ac371f0314dcdba82141afad2f8825f9980d9292a77f?version=1)
 
 ## How to cite
 
-Wenlin Zhang, The Omega Institute (2026). Two gaps in the democracy coefficients of directed graphs. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/lean4human-aa7bf66194ffa72cba13ac371f0314dcdba82141afad2f8825f9980d9292a77f?version=1
+Wenlin Zhang, The Omega Institute (2026). Two gaps in the democracy coefficients of directed graphs. Mathesis, version 1. https://doi.org/10.5281/zenodo.25595131
 
 ## Statement progress
 
